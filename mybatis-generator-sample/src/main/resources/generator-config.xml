@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE generatorConfiguration
+        PUBLIC "-//mybatis.org//DTD MyBatis Generator Configuration 1.0//EN"
+        "https://mybatis.org/dtd/mybatis-generator-config_1_0.dtd">
+
+<generatorConfiguration>
+    <!--定义外部配置文件application.properties，只能是properties文件，不支持yaml文件
+    通过${property}引入外部定义好的属性。该配置可以出现0/1个-->
+    <properties resource="application.properties"/>
+
+    <!--是一个条进行配置，当使用命令行或独立运行的时候必须要进行手动指定驱动路径，
+    Maven场景下无需进行配置，可配置0/N个-->
+<!-- <classPathEntry location="/path/to/your/mysql-connector-java-8.0.33.jar" /> -->
+
+    <!-- 用于指定生成一系列对象的环境
+    id：设置唯一标识符 targetRuntime：设置运行时目标 defaultModelType：设置生成的模型类型-->
+    <context id="Mysql" targetRuntime="MyBatis3" defaultModelType="flat">
+
+        <!-- 自动检查关键字，为关键字增加反引号 -->
+        <property name="autoDelimitKeywords" value="true"/>
+        <property name="beginningDelimiter" value="`"/>
+        <property name="endingDelimiter" value="`"/>
+
+        <!--覆盖生成XML文件-->
+        <plugin type="org.mybatis.generator.plugins.UnmergeableXmlMappersPlugin" />
+        <!-- 生成的实体类添加toString()方法 -->
+        <plugin type="org.mybatis.generator.plugins.ToStringPlugin"/>
+
+        <!--定义注释生成器的属性-->
+        <commentGenerator>
+            <!--是否禁止所有注释生成-->
+            <property name="suppressAllComments" value="true"/>
+        </commentGenerator>
+
+        <!--设置数据库连接信息，<connectionFactory>或<jdbcConnection>必须选择且只能存在一个
+        通过${property}从application.properties中读取配置-->
+        <jdbcConnection driverClass="${db.driver}"
+                        connectionURL="${db.url}"
+                        userId="${db.username}"
+                        password="${db.password}"/>
+
+        <!--指定Java模型生成位置，targetProject是相对pom.xml的路径，官方最新推荐使用<modelGenerator>，要求一个-->
+<!--    <javaModelGenerator targetProject="../mybatis-generator-sample/src/main/java"-->
+<!--                        targetPackage="com.leemuzi.domain"/>-->
+        <modelGenerator targetProject="src/main/java"
+                        targetPackage="com.leemuzi.domain"/>
+
+        <!-- 生成mapper.xml和实体类的Example -->
+        <sqlMapGenerator targetProject="src/main/resources"
+                         targetPackage="mapper"/>
+
+        <!-- mapper类的位置 targetProject是相对pom.xml的路径 -->
+        <clientGenerator targetProject="src/main/java"
+                             targetPackage="com.leemuzi.mapper"
+                             type="XMLMAPPER"/>
+
+        <!--选择数据库中要生的表 -->
+        <table tableName="user" domainObjectName="User"/>
+
+    </context>
+</generatorConfiguration>

@@ -1,0 +1,19 @@
+spring:
+  application:
+    name: mybatis
+# 数据库设置
+  datasource:
+    # 驱动
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    # 基础信息
+    url: jdbc:mysql://localhost:3306/lmz_sample?characterEncoding=utf-8&autoReconnect=true&serverTimezone=Asia/Shanghai
+    username: root
+    password: root
+# mybatis 配置
+mybatis:
+  # xml文件地址
+  mapper-locations: classpath:/mapper/**/*.xml
+  # 更多配置
+  configuration:
+    # 开启数据库驼峰映射
+    map-underscore-to-camel-case: true
